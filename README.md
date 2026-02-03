@@ -1,6 +1,5 @@
-# AI-Driven, Cyber-Resilient Multi-Environment Survival Pod (MESP)
-
-## Project Overview
+# MESP - System Architecture Overview
+*Classification: Technical Prototype*
 
 This repository contains the complete virtual system architecture for an AI-Driven, Cyber-Resilient Multi-Environment Survival Pod (MESP). This is a **SOFTWARE-BASED, VIRTUAL PROTOTYPE** focused on system logic, programming architecture, AI behavior, digital logic safety, cybersecurity, and human survival support.
 
