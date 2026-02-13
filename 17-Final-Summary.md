@@ -2,14 +2,14 @@
 
 ## Project Overview
 
-The **AI-Driven, Cyber-Resilient Multi-Environment Survival Pod (MESP)** represents a comprehensive integration of cutting-edge technologies in artificial intelligence, cybersecurity, digital logic design, data science, and human factors engineering. This virtual system architecture demonstrates how to build a **life-critical, human-centered intelligent habitat** capable of supporting multiple occupants for extended durations in the most extreme environments imaginable.
+The **AI-Driven, Cyber-Resilient Multi-Environment Survival Pod (AUREXIS)** represents a comprehensive integration of cutting-edge technologies in artificial intelligence, cybersecurity, digital logic design, data science, and human factors engineering. This virtual system architecture demonstrates how to build a **life-critical, human-centered intelligent habitat** capable of supporting multiple occupants for extended durations in the most extreme environments imaginable.
 
 ---
 
 ## Why This System is State-of-the-Art
 
 ### 1. **Multi-Agent AI Architecture**
-Rather than relying on a single monolithic AI that could fail catastrophically, the MESP employs **five specialized AI agents**:
+Rather than relying on a single monolithic AI that could fail catastrophically, the AUREXIS employs **five specialized AI agents**:
 - Environment Risk Prediction AI
 - Resource Management AI
 - Health & Fatigue AI
@@ -22,7 +22,7 @@ Each agent operates independently with its own domain expertise, and conflicts a
 - **Explainability**: Decisions can be traced to specific agents
 
 ### 2. **Hardware-Level Safety (Digital Logic Design)**
-The MESP doesn't trust software alone. A **radiation-hardened FPGA-based Finite State Machine** implements hard safety rules that:
+The AUREXIS doesn't trust software alone. A **radiation-hardened FPGA-based Finite State Machine** implements hard safety rules that:
 - Cannot be overridden by AI hallucinations
 - Cannot be compromised by cyber attacks
 - React in < 1ms to catastrophic failures
@@ -40,7 +40,7 @@ The system assumes hostile cyber-environment and implements:
 This goes far beyond traditional IoT security, recognizing that **hacking a survival system is attempted murder**.
 
 ### 4. **Predictive Data Science Pipeline**
-Rather than reactive alarms, the MESP uses:
+Rather than reactive alarms, the AUREXIS uses:
 - **Time-series forecasting** to predict resource depletion days in advance
 - **Anomaly detection** to find "unknown unknowns" (failures not specifically programmed)
 - **Health degradation modeling** to prevent medical emergencies before they occur
@@ -49,7 +49,7 @@ Rather than reactive alarms, the MESP uses:
 This transforms the system from a **passive monitor** into an **active predictor**.
 
 ### 5. **Comprehensive Human Factors Integration**
-The MESP recognizes that humans are not just biological machines requiring calories and oxygen. The system addresses:
+The AUREXIS recognizes that humans are not just biological machines requiring calories and oxygen. The system addresses:
 - **Physical health**: Exercise protocols, circadian lighting, medical monitoring
 - **Psychological wellbeing**: Entertainment, social support, conflict mediation
 - **Dignity & autonomy**: Privacy zones, transparent rationing, right to override
@@ -58,7 +58,7 @@ The MESP recognizes that humans are not just biological machines requiring calor
 This **holistic approach** is informed by decades of research from submarine crews, space stations, Antarctic bases, and disaster psychology.
 
 ### 6. **Ethical AI Governance**
-The MESP implements hard constraints on AI authority:
+The AUREXIS implements hard constraints on AI authority:
 - **No autonomous lethal decisions**: Evacuation requires human key or hardware verification
 - **Transparency mandate**: Every AI decision includes reasoning and confidence
 - **Fairness enforcement**: Resources allocated by need, not favoritism
@@ -114,7 +114,7 @@ This project is suitable for:
 
 ## Real-World Applications
 
-While designed as a virtual prototype, the MESP architecture can inform:
+While designed as a virtual prototype, the AUREXIS architecture can inform:
 
 1. **Space Exploration**: Lunar/Mars habitats, deep space vessels
 2. **Submarine Systems**: Next-generation undersea habitats, rescue vessels
@@ -170,7 +170,7 @@ Potential areas for further development:
 - **Hardware Prototype**: FPGA implementation of the DLD safety layer
 - **VR Simulation**: Interactive 3D environment for testing user interface and psychological systems
 - **Formal Verification**: Mathematical proof of safety properties using model checking
-- **Multi-Pod Networking**: Protocols for multiple MESP units to communicate and share resources
+- **Multi-Pod Networking**: Protocols for multiple AUREXIS units to communicate and share resources
 - **Longevity Studies**: 6-month human-in-the-loop simulations to validate psychological support systems
 
 ---

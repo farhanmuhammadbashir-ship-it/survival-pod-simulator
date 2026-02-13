@@ -1,11 +1,21 @@
-# MESP - System Architecture Overview
+# AUREXIS - System Architecture Overview
+> [!IMPORTANT]
+> **V2.0 UPGRADE COMPLETE (2026)**
+> The system has been upgraded to a **Dual-Core Architecture** featuring:
+> - **Safety Core**: Deterministic, air-gapped logic for immediate survival.
+> - **AI Core**: Generative interaction layer.
+> - **Simulation Mode**: Run `run_aurexis.bat` to access the live simulation.
+>
+> See `walkthrough.md` in the brain directory for details.
+
+*Classification: Technical Prototype*
 *Classification: Technical Prototype*
 
-This repository contains the complete virtual system architecture for an AI-Driven, Cyber-Resilient Multi-Environment Survival Pod (MESP). This is a **SOFTWARE-BASED, VIRTUAL PROTOTYPE** focused on system logic, programming architecture, AI behavior, digital logic safety, cybersecurity, and human survival support.
+This repository contains the complete virtual system architecture for an AI-Driven, Cyber-Resilient Multi-Environment Survival Pod (AUREXIS). This is a **SOFTWARE-BASED, VIRTUAL PROTOTYPE** focused on system logic, programming architecture, AI behavior, digital logic safety, cybersecurity, and human survival support.
 
 ## Purpose
 
-The MESP is designed to support **MULTIPLE USERS** for extended durations in extreme environments:
+The AUREXIS is designed to support **MULTIPLE USERS** for extended durations in extreme environments:
 - Space
 - Underwater pressure
 - Floods

@@ -10,7 +10,7 @@ This section provides working pseudocode demonstrating the core control loop, AI
 
 ```python
 # ========================================
-# MESP MAIN CONTROL LOOP
+# AUREXIS MAIN CONTROL LOOP
 # ========================================
 
 def main():

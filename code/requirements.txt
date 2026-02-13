@@ -1,4 +1,4 @@
-# MESP - Multi-Environment Survival Pod System
+# AUREXIS - Multi-Environment Survival Pod System
 # Python Dependencies
 
 # Core Data Science & ML

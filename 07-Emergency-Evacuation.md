@@ -2,12 +2,12 @@
 
 ## Overview
 
-The Emergency Release System is the pod's "eject button." It is designed to safely remove occupants from a compromised MESP when staying implies 100% fatality. The system balances **speed of escape** with **survivability of the environment**.
+The Emergency Release System is the pod's "eject button." It is designed to safely remove occupants from a compromised AUREXIS when staying implies 100% fatality. The system balances **speed of escape** with **survivability of the environment**.
 
 ## Evacuation Mechanisms
 
 ### 1. The Survival Spheres (Individual)
-Instead of ejecting the whole pod (which might be heavy/damaged), the MESP contains **Personal Survival Spheres (PSS)**.
+Instead of ejecting the whole pod (which might be heavy/damaged), the AUREXIS contains **Personal Survival Spheres (PSS)**.
 - **Capacity:** 1 Person per sphere.
 - **Protection:** Hard-shell, buoyant, insulated, pressurized.
 - **Resources:** 24h O2, beacon, thermal blanket.

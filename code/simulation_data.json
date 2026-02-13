@@ -1,0 +1,61 @@
+{
+  "scenarios": {
+    "fire_emergency": {
+      "description": "Sudden temperature spike leading to autonomous suppression.",
+      "events": [
+        {
+          "tick": 2,
+          "type": "SET_TELEMETRY",
+          "key": "temperature",
+          "value": 65.0
+        },
+        {
+          "tick": 6,
+          "type": "SET_TELEMETRY",
+          "key": "temperature",
+          "value": 22.0
+        }
+      ]
+    },
+    "hypoxia_silent": {
+      "description": "Slow oxygen leak that the user might miss, but system catches.",
+      "events": [
+        {
+          "tick": 1,
+          "type": "SET_TELEMETRY",
+          "key": "oxygen",
+          "value": 19.0
+        },
+        {
+          "tick": 3,
+          "type": "SET_TELEMETRY",
+          "key": "oxygen",
+          "value": 17.5
+        },
+        {
+          "tick": 7,
+          "type": "SET_TELEMETRY",
+          "key": "oxygen",
+          "value": 21.0
+        }
+      ]
+    },
+    "tsunami_mode": {
+      "description": "Extreme external pressure detection requiring structural reinforcement.",
+      "events": [
+        {
+          "tick": 1,
+          "type": "SET_TELEMETRY",
+          "key": "pressure",
+          "value": 2500
+        },
+        {
+          "tick": 5,
+          "type": "SET_TELEMETRY",
+          "key": "pressure",
+          "value": 1013
+        }
+      ]
+    }
+  }
+}

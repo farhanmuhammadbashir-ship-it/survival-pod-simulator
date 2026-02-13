@@ -1,4 +1,4 @@
-# MESP Project - Complete Index
+# AUREXIS Project - Complete Index
 ## Repository Navigation Guide
 
 **Last Updated:** February 3, 2026  
@@ -27,7 +27,7 @@
 13. **[13-14-Failure-Software.md](./13-14-Failure-Software.md)** - Failure modes, software architecture
 14. **[15-Pseudocode-Implementation.md](./15-Pseudocode-Implementation.md)** - 468 lines of pseudocode
 15. **[16-Ethical-Safety-Constraints.md](./16-Ethical-Safety-Constraints.md)** - Ethical AI principles
-16. **[17-Final-Summary.md](./17-Final-Summary.md)** - Why MESP is state-of-the-art
+16. **[17-Final-Summary.md](./17-Final-Summary.md)** - Why AUREXIS is state-of-the-art
 
 ---
 
@@ -51,7 +51,7 @@
 **Location:** `code/`
 
 ### Core System
-- **[mesp_main_control.py](./code/mesp_main_control.py)** (1073 lines)
+- **[aurexis_main_control.py](./code/aurexis_main_control.py)** (1073 lines)
   - Main control loop (10Hz)
   - 5 AI agents (Environment, Resource, Health, Psychology, Emergency)
   - Digital Logic Safety Filter
@@ -117,7 +117,7 @@
 ## 📁 Project Structure
 
 ```
-MESP-System/
+AUREXIS-System/
 │
 ├── README.md                          # Main project overview
 ├── QUICK-REFERENCE.md                 # Fast navigation
@@ -126,7 +126,7 @@ MESP-System/
 ├── 01-17 Section Files                # Core documentation (17 files)
 │
 ├── code/                              # Implementation
-│   ├── mesp_main_control.py          # Main system (1073 lines)
+│   ├── aurexis_main_control.py          # Main system (1073 lines)
 │   ├── requirements.txt               # Dependencies
 │   └── README.md                      # Setup guide
 │
@@ -149,7 +149,7 @@ MESP-System/
 ### For Developers
 1. Read: `code/README.md`
 2. Install: `pip install -r code/requirements.txt`
-3. Run: `python code/mesp_main_control.py`
+3. Run: `python code/aurexis_main_control.py`
 4. Test: `python simulations/monte_carlo_failure_sim.py`
 
 ### For Researchers
@@ -168,7 +168,7 @@ MESP-System/
 1. Overview: `README.md`
 2. Concepts: `01-System-Overview.md`, `05-AI-Intelligence-Modules.md`
 3. Ethics: `16-Ethical-Safety-Constraints.md`
-4. Code: `code/mesp_main_control.py` (well-commented)
+4. Code: `code/aurexis_main_control.py` (well-commented)
 
 ---
 
@@ -248,12 +248,12 @@ MESP-System/
 
 **How to Cite:**
 ```bibtex
-@software{mesp2026,
-  title={MESP: AI-Driven, Cyber-Resilient Multi-Environment Survival Pod},
-  author={MESP Development Team},
+@software{aurexis2026,
+  title={AUREXIS: AI-Driven, Cyber-Resilient Multi-Environment Survival Pod},
+  author={AUREXIS Development Team},
   year={2026},
   version={1.0.0},
-  url={https://github.com/yourusername/MESP-System}
+  url={https://github.com/yourusername/AUREXIS-System}
 }
 ```
 
@@ -278,4 +278,4 @@ MESP-System/
 
 **Last Updated:** February 3, 2026  
 **Version:** 1.0.0  
-**Maintainers:** MESP Development Team
+**Maintainers:** AUREXIS Development Team

@@ -2,7 +2,7 @@
 
 ## Overview
 
-The Sensor & Data Layer is the nervous system of the MESP. It provides continuous, real-time awareness of internal conditions, structural integrity, external environment, and occupant health. This layer is designed with **redundancy, fault tolerance, and high precision**.
+The Sensor & Data Layer is the nervous system of the AUREXIS. It provides continuous, real-time awareness of internal conditions, structural integrity, external environment, and occupant health. This layer is designed with **redundancy, fault tolerance, and high precision**.
 
 ## Sensor Classification
 

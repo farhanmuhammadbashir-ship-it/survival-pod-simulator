@@ -1,5 +1,5 @@
 """
-Quick Demo Script - MESP Main Control System
+Quick Demo Script - AUREXIS Main Control System
 Runs for 10 seconds to show the system working
 """
 
@@ -9,15 +9,15 @@ import os
 # Add parent directory to path
 sys.path.insert(0, os.path.dirname(__file__))
 
-from mesp_main_control import MESPControlSystem, UserProfile
+from aurexis_main_control import AUREXISControlSystem, UserProfile
 
 def main():
     print("\n" + "="*60)
-    print("MESP DEMO - 10 Second Simulation")
+    print("AUREXIS DEMO - 10 Second Simulation")
     print("="*60 + "\n")
     
     # Initialize system
-    mesp = MESPControlSystem()
+    aurexis = AUREXISControlSystem()
     
     # Add test users
     user1 = UserProfile(
@@ -36,17 +36,17 @@ def main():
         height_cm=180
     )
     
-    mesp.add_user(user1)
-    mesp.add_user(user2)
+    aurexis.add_user(user1)
+    aurexis.add_user(user2)
     
     print("\nStarting 10-second mission simulation...")
     print("Watch the AI agents make decisions in real-time!\n")
     
     # Run for 10 seconds
-    mesp.run(duration_seconds=10)
+    aurexis.run(duration_seconds=10)
     
     print("\n" + "="*60)
-    print("Demo complete! Check mesp_system.log for detailed logs")
+    print("Demo complete! Check aurexis_system.log for detailed logs")
     print("="*60)
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
-# MESP PROJECT - MASTER SUMMARY
+# AUREXIS PROJECT - MASTER SUMMARY
 ## System Architecture and Deliverables Overview
 
-**Project:** Multi-Environment Survival Pod (MESP) - AI-Driven Survival System  
+**Project:** Multi-Environment Survival Pod (AUREXIS) - AI-Driven Survival System  
 **Date:** February 3, 2026  
 **Status:** System Design and Virtual Prototype Ready
 
@@ -37,7 +37,7 @@
 - [x] AI Agent Interaction Diagram
 
 ### ✅ Phase 3: Implementation Code (1,755 Lines)
-- [x] mesp_main_control.py (1,073 lines)
+- [x] aurexis_main_control.py (1,073 lines)
   - Sensor Manager
   - 5 AI Agents
   - Digital Logic Safety
@@ -84,16 +84,16 @@
 ## 🗂️ FILE LOCATIONS
 
 **Main Directory:**  
-`C:\Users\Laptronics.co\.gemini\antigravity\scratch\MESP-System\`
+`C:\Users\Laptronics.co\.gemini\antigravity\scratch\AUREXIS-System\`
 
 **Code:**  
-`C:\Users\Laptronics.co\.gemini\antigravity\scratch\MESP-System\code\`
+`C:\Users\Laptronics.co\.gemini\antigravity\scratch\AUREXIS-System\code\`
 
 ** Simulations:**  
-`C:\Users\Laptronics.co\.gemini\antigravity\scratch\MESP-System\simulations\`
+`C:\Users\Laptronics.co\.gemini\antigravity\scratch\AUREXIS-System\simulations\`
 
 **Presentations:**  
-`C:\Users\Laptronics.co\.gemini\antigravity\scratch\MESP-System\presentations\`
+`C:\Users\Laptronics.co\.gemini\antigravity\scratch\AUREXIS-System\presentations\`
 
 **Diagrams (Artifacts):**  
 `C:\Users\Laptronics.co\.gemini\antigravity\brain\67c167ff-2ddf-4e5f-9464-4f9e4b91ed94\`
@@ -128,8 +128,8 @@
 1. Review all deliverables
 2. Test code execution:
    ```bash
-   cd C:\Users\Laptronics.co\.gemini\antigravity\scratch\MESP-System\code
-   python mesp_main_control.py
+   cd C:\Users\Laptronics.co\.gemini\antigravity\scratch\AUREXIS-System\code
+   python aurexis_main_control.py
    ```
 3. Read PROJECT-INDEX.md for navigation
 
@@ -190,7 +190,7 @@
 
 **Version:** 2.0.0 (Full Expansion)  
 **Last Updated:** February 3, 2026  
-**Team:** MESP Development Team
+**Team:** AUREXIS Development Team
 
 ---
 

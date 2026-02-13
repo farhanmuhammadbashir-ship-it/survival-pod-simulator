@@ -1,4 +1,4 @@
-# MESP PROJECT - TECHNICAL STATUS AUDIT
+# AUREXIS PROJECT - TECHNICAL STATUS AUDIT
 **Date:** February 3, 2026  
 **Report:** What Actually Works vs What's Documentation Only
 
@@ -7,21 +7,21 @@
 ## ✅ WHAT ACTUALLY WORKS AND IS TESTED
 
 ### 1. Python Code - VERIFIED WORKING
-- **mesp_main_control.py** ✅ Compiles without syntax errors
+- **aurexis_main_control.py** ✅ Compiles without syntax errors
 - **quick_demo.py** ✅ Successfully ran for 10 seconds
 - **monte_carlo_failure_sim.py** ✅ Compiles without syntax errors
 
 **Evidence:** Ran quick_demo.py - completed 97 control cycles with all AI agents making decisions
 
 ### 2. Visual Diagrams - ALL 6 FILES EXIST
-Located in: `C:\Users\Laptronics.co\.gemini\antigravity\scratch\MESP-System\diagrams\`
+Located in: `C:\Users\Laptronics.co\.gemini\antigravity\scratch\AUREXIS-System\diagrams\`
 
 ✅ fsm_state_diagram_1770134217954.png (606 KB)  
 ✅ data_flow_diagram_1770134242937.png (702 KB)  
 ✅ emergency_response_flowchart_1770134290563.png (628 KB)  
 ✅ network_topology_diagram_1770134312184.png (689 KB)  
 ✅ ai_agent_interaction_1770134459238.png (713 KB)  
-✅ mesp_architecture_diagram_1770126734630.png (868 KB)
+✅ aurexis_architecture_diagram_1770126734630.png (868 KB)
 
 ### 3. HTML Visualization - FIXED
 - **PROJECT-OVERVIEW.html** ✅ Now uses absolute file:// paths
@@ -60,7 +60,7 @@ Located in: `C:\Users\Laptronics.co\.gemini\antigravity\scratch\MESP-System\diag
 2. **Generates random simulated sensor data**
 3. **5 AI agents make decisions** (using placeholder logic, not real ML models)
 4. **Digital Logic Safety Filter** validates commands
-5. **Logs all activity** to mesp_system.log
+5. **Logs all activity** to aurexis_system.log
 
 ### What the Code Does NOT Do Yet:
 1. **Real AI/ML predictions** (uses simplified decision trees)
@@ -75,7 +75,7 @@ Located in: `C:\Users\Laptronics.co\.gemini\antigravity\scratch\MESP-System\diag
 
 | File | Status | Evidence |
 |:---|:---:|:---|
-| **mesp_main_control.py** | ✅ WORKING | Ran successfully, 97 cycles |
+| **aurexis_main_control.py** | ✅ WORKING | Ran successfully, 97 cycles |
 | **quick_demo.py** | ✅ WORKING | Completed 10-second run |
 | **monte_carlo_failure_sim.py** | ✅ COMPILES | Not run yet (time-intensive) |
 | **requirements.txt** | ✅ EXISTS | Not installedyet |
@@ -128,7 +128,7 @@ Located in: `C:\Users\Laptronics.co\.gemini\antigravity\scratch\MESP-System\diag
 
 ### Step 1: Install Dependencies
 ```bash
-cd C:\Users\Laptronics.co\.gemini\antigravity\scratch\MESP-System\code
+cd C:\Users\Laptronics.co\.gemini\antigravity\scratch\AUREXIS-System\code
 pip install -r requirements.txt
 ```
 
@@ -191,5 +191,5 @@ You have something valuable - just not everything I initially claimed.
 ---
 
 **Created:** February 3, 2026  
-**Location:** C:\Users\Laptronics.co\.gemini\antigravity\scratch\MESP-System\  
+**Location:** C:\Users\Laptronics.co\.gemini\antigravity\scratch\AUREXIS-System\  
 **Status:** VERIFIED WORKING FOUNDATION, NOT COMPLETE SYSTEM

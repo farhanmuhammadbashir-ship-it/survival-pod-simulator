@@ -1,4 +1,4 @@
-# MESP System Architecture - Quick Reference Guide
+# AUREXIS System Architecture - Quick Reference Guide
 
 ## System Layers (Bottom-Up)
 
@@ -151,7 +151,7 @@ Sensor → DLD Hardware FSM → IMMEDIATE Actuator
 
 ## System Architecture Diagram
 
-![MESP System Architecture](./diagrams/mesp_architecture_diagram_1770126734630.png)
+![AUREXIS System Architecture](./diagrams/aurexis_architecture_diagram_1770126734630.png)
 
 The diagram shows the complete layered architecture from physical environment sensors up through AI intelligence to the user interface, with the critical Digital Logic Safety layer highlighted in orange/red to emphasize its role as the unbreakable safety guardian.
 

@@ -2,7 +2,7 @@
 
 ## Overview
 
-The MESP is a **life-critical system** where every design decision has moral weight. This section explains the ethical principles that constrain the technical architecture.
+The AUREXIS is a **life-critical system** where every design decision has moral weight. This section explains the ethical principles that constrain the technical architecture.
 
 ---
 

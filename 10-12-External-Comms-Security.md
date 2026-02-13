@@ -5,7 +5,7 @@
 Occupants need to know what is happening outside to maintain situational awareness and hope. However, **direct viewing** might be dangerous (e.g., blinding radiation, deep sea darkness, terrifying destruction). The system mediates external reality.
 
 ## 1. Safety-Filtered Visualization
-Windows are structural weaknesses. The MESP uses **Virtual Windows** (OLED screens).
+Windows are structural weaknesses. The AUREXIS uses **Virtual Windows** (OLED screens).
 
 - **Augmented Reality Overlay:**
   - Raw feed: Pitch black ocean.
@@ -26,7 +26,7 @@ To counter despair, the AI calculates and displays a **positive** metric.
 
 ## Overview
 
-The MESP is not an island; it is a node in a rescue network.
+The AUREXIS is not an island; it is a node in a rescue network.
 
 ## 1. Multi-Band Uplink
 - **Sat-Com:** Low-Earth Orbit (Starlink/Iridium) for data/voice.
@@ -48,7 +48,7 @@ If the pod detects it is being hunted (e.g., War Zone survival):
 
 ## Overview
 
-The MESP assumes it is operating in a hostile cyber-environment. An adversary may try to hack the pod to disable life support or hold occupants ransom.
+The AUREXIS assumes it is operating in a hostile cyber-environment. An adversary may try to hack the pod to disable life support or hold occupants ransom.
 
 ## 1. The Air-Gapped Survival Core
 **Rule:** The code that controls Oxygen and Airlocks has **NO PHYSICAL CONNECTION** to the internet / Satellite system.

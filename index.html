@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUREXIS | EMERGENCY TERMINAL V3.0</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="matrix-bg"></div>
+    <div class="overlay"></div>
+    <div class="scanlines"></div>
+
+    <!-- Biometric/Dynamic Login Overlay -->
+    <div id="login-overlay" class="login-overlay">
+        <div class="login-box terminal-style">
+            <h1 class="glitch" data-text="AUREXIS PUBLIC EMERGENCY TERMINAL">AUREXIS PUBLIC EMERGENCY TERMINAL</h1>
+            <div class="terminal-output" id="terminal-init">
+                <div>[SYSTEM] INITIALIZING BOOT SEQUENCE...</div>
+                <div>[SYSTEM] KERNEL LOADED. NO CRITICAL HARDWARE ERRORS.</div>
+                <div>[SYSTEM] 5 AI AGENTS STANDING BY.</div>
+                <div class="warn">[HINT] EMERGENCY ACCESS ACTIVE.</div>
+            </div>
+            <div class="id-input-container">
+                <label for="user-id-input">IDENTIFY YOURSELF FOR THE MANIFEST:</label>
+                <input type="text" id="user-id-input" placeholder="TYPE NAME OR CALLSIGN..." autocomplete="off">
+                <button onclick="dynamicLogin()">SUBMIT IDENTITY</button>
+            </div>
+            <p id="login-status" class="blink">WAITING FOR OPERATOR INPUT...</p>
+        </div>
+    </div>
+
+    <header>
+        <div class="logo">AUREXIS TERMINAL <span id="user-display">UNAUTH</span></div>
+        <div class="header-controls">
+            <div id="status-badge" class="badge">SYSTEM READY</div>
+            <button class="nav-btn" onclick="window.location.href='PROJECT-OVERVIEW.html'">ARCHITECTURE</button>
+            <button class="nav-btn" onclick="window.location.href='scenarios.html'">SCENARIOS</button>
+            <button id="voice-toggle" class="toggle-btn" onclick="toggleVoice()">VOICE: OFF</button>
+        </div>
+        <div class="timestamp" id="current-time">00:00:00</div>
+    </header>
+
+    <main class="dashboard-grid">
+        <!-- Live Camera Feed (Improved) -->
+        <section class="panel camera-feed">
+            <h2><span class="icon">📹</span> LIVE CAMERA <span class="cam-status" id="cam-status">SIGNAL: 98%</span>
+            </h2>
+            <div class="cam-container" id="camera-viewport">
+                <!-- SVG Content will be injected by script.js -->
+                <div class="crt-jitter"></div>
+                <div class="cam-overlay">
+                    <span id="cam-label">CAM 01: POD INTERIOR</span>
+                    <span id="cam-signal">REC ●</span>
+                </div>
+            </div>
+            <div class="cam-controls">
+                <button onclick="switchCam('interior')">INT</button>
+                <button onclick="switchCam('exterior')">EXT</button>
+                <button onclick="toggleThermal()">THERMAL</button>
+            </div>
+        </section>
+
+        <!-- Life Support Panel -->
+        <section class="panel life-support">
+            <h2><span class="icon">🫁</span> LIFE SUPPORT</h2>
+            <div class="stat-group">
+                <div class="stat">
+                    <label>Internal Temp</label>
+                    <div class="value" id="val-temp">--°C</div>
+                    <div class="mini-chart" id="chart-temp"></div>
+                </div>
+                <div class="stat">
+                    <label>O2 Level</label>
+                    <div class="value" id="val-o2">--%</div>
+                    <div class="mini-chart" id="chart-o2"></div>
+                </div>
+            </div>
+            <div class="controls center">
+                <button onclick="override('internal_temp', 15)">❄️ COOL</button>
+                <button onclick="override('internal_temp', 45)">🔥 HEAT</button>
+                <button onclick="override('o2_percentage', 10)">📉 LEAK</button>
+                <button onclick="override('o2_percentage', 21)">✅ NORM</button>
+            </div>
+        </section>
+
+        <!-- Crew Status -->
+        <section class="panel crew">
+            <h2><span class="icon">👥</span> OCCUPANT VITALS</h2>
+            <div id="crew-list">
+                <!-- Crew items will be injected here -->
+            </div>
+        </section>
+
+        <!-- Resources -->
+        <section class="panel resources">
+            <h2><span class="icon">⚡</span> POWER & ENV</h2>
+            <div class="battery-container">
+                <div class="battery-level" id="val-battery-bar" style="width: 0%"></div>
+                <div class="battery-text" id="val-battery">--%</div>
+            </div>
+            <div class="stat-group small">
+                <div class="stat">
+                    <label>Pressure</label>
+                    <div class="value small" id="val-pressure">-- kPa</div>
+                </div>
+                <div class="stat">
+                    <label>CO2 Level</label>
+                    <div class="value small" id="val-co2">-- ppm</div>
+                </div>
+            </div>
+            <div class="emergency-actions">
+                <button class="hazard-btn" id="btn-fire" onclick="override('fire_detected', 1.0)">TRIGGER FIRE</button>
+                <button class="hazard-btn" id="btn-breach" onclick="override('hull_breach', 1.0)">HULL BREACH</button>
+                <button class="hazard-btn reset" onclick="resetSystem()">SYSTEM RESET</button>
+            </div>
+        </section>
+
+        <!-- AI Decision Log -->
+        <section class="panel ai-log full-width">
+            <h2><span class="icon">🧠</span> MISSION ARBITRATOR (MAS)</h2>
+            <div id="log-container" class="log-lines">
+                <div class="log-line info">AWAITING DYNAMIC IDENTITY VERIFICATION...</div>
+            </div>
+            <div class="action-bar">
+                <button class="step-btn" onclick="step()">ADVANCE MISSION CYCLE (100ms)</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

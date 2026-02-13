@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AUREXIS | Mission Scenario Index</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --secondary: #a855f7;
+            --bg: #020617;
+            --card-bg: rgba(30, 41, 59, 0.4);
+            --text: #f8fafc;
+            --accent: #f59e0b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.1) 0%, transparent 40%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #a5b4fc, #e879f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .nav-bar {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .nav-bar a {
+            color: var(--text);
+            text-decoration: none;
+            padding: 10px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 99px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-bar a:hover {
+            background: rgba(99, 102, 241, 0.2);
+            border-color: var(--primary);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            padding: 24px;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            background: rgba(30, 41, 59, 0.6);
+        }
+
+        .card-num {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #475569;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>MISSION SCENARIOS</h1>
+            <p>Complete technical documentation of the AUREXIS survival protocols.</p>
+        </header>
+
+        <nav class="nav-bar">
+            <a href="index.html">Live Terminal</a>
+            <a href="PROJECT-OVERVIEW.html">System Architecture</a>
+            <a href="https://github.com/aurexis-core/aurexis-core.github.io" target="_blank">Source Repository</a>
+        </nav>
+
+        <div class="grid">
+            <a href="01-System-Overview.md" class="card">
+                <span class="card-num">MODULE 01</span>
+                <span class="card-title">System Overview</span>
+                <span class="card-desc">Foundational architecture of the autonomous intelligent habitat.</span>
+            </a>
+            <a href="02-Multi-User-Management.md" class="card">
+                <span class="card-num">MODULE 02</span>
+                <span class="card-title">Multi-User Management</span>
+                <span class="card-desc">User profiles and fairness algorithms for resource allocation.</span>
+            </a>
+            <a href="03-Sensor-Data-Layer.md" class="card">
+                <span class="card-num">MODULE 03</span>
+                <span class="card-title">Sensor Data Layer</span>
+                <span class="card-desc">Redundant sensor arrays and validation protocols.</span>
+            </a>
+            <a href="04-Data-Analytics-Pipeline.md" class="card">
+                <span class="card-num">MODULE 04</span>
+                <span class="card-title">Data Analytics Pipeline</span>
+                <span class="card-desc">Predictive modeling using LSTM and ARIMA architectures.</span>
+            </a>
+            <a href="05-AI-Intelligence-Modules.md" class="card">
+                <span class="card-num">MODULE 05</span>
+                <span class="card-title">AI Intelligence Modules</span>
+                <span class="card-desc">Deep dive into the 5 core AI agents and the Meta-Arbitrator.</span>
+            </a>
+            <a href="06-Digital-Logic-Design.md" class="card">
+                <span class="card-num">MODULE 06</span>
+                <span class="card-title">Digital Logic Design</span>
+                <span class="card-desc">FPGA-based safety state machines and hardware-level guards.</span>
+            </a>
+            <a href="07-Emergency-Evacuation.md" class="card">
+                <span class="card-num">MODULE 07</span>
+                <span class="card-title">Emergency Evacuation</span>
+                <span class="card-desc">Survival sphere deployment and automated eject logic.</span>
+            </a>
+            <a href="08-Life-Support-Systems.md" class="card">
+                <span class="card-num">MODULE 08</span>
+                <span class="card-title">Life Support (ECLSS)</span>
+                <span class="card-desc">Atmospheric control, O2 generation, and water recovery.</span>
+            </a>
+            <a href="09-Psychological-Wellbeing.md" class="card">
+                <span class="card-num">MODULE 09</span>
+                <span class="card-title">Psychological Well-being</span>
+                <span class="card-desc">AI-driven mental health support and virtual reality integration.</span>
+            </a>
+            <a href="10-12-External-Comms-Security.md" class="card">
+                <span class="card-num">MODULE 10-12</span>
+                <span class="card-title">Comms & Cybersecurity</span>
+                <span class="card-desc">External outreach and air-gapped security protocols.</span>
+            </a>
+            <a href="13-14-Failure-Software.md" class="card">
+                <span class="card-num">MODULE 13-14</span>
+                <span class="card-title">Software Failure Modes</span>
+                <span class="card-desc">Error handling, self-healing, and kernel-level recovery.</span>
+            </a>
+            <a href="15-Pseudocode-Implementation.md" class="card">
+                <span class="card-num">MODULE 15</span>
+                <span class="card-title">Pseudocode Reference</span>
+                <span class="card-desc">Core logic implementation in detailed pseudocode.</span>
+            </a>
+            <a href="16-Ethical-Safety-Constraints.md" class="card">
+                <span class="card-num">MODULE 16</span>
+                <span class="card-title">Ethical AI Constraints</span>
+                <span class="card-desc">Safety guidelines and moral value alignment for the system.</span>
+            </a>
+            <a href="17-Final-Summary.md" class="card">
+                <span class="card-num">MODULE 17</span>
+                <span class="card-title">Project Summary</span>
+                <span class="card-desc">Final architectural synthesis and mission validation.</span>
+            </a>
+            <a href="18-Zero-Interaction-Emergency-Logic.md" class="card">
+                <span class="card-num">MODULE 18</span>
+                <span class="card-title">Zero-Interaction Logic</span>
+                <span class="card-desc">Autonomous protocols for incapacitated operators.</span>
+            </a>
+            <a href="19-Human-State-Inference.md" class="card">
+                <span class="card-num">MODULE 19</span>
+                <span class="card-title">Human State Inference</span>
+                <span class="card-desc">Vital-based consciousness and distress detection.</span>
+            </a>
+            <a href="20-Environment-Override-Engine.md" class="card">
+                <span class="card-num">MODULE 20</span>
+                <span class="card-title">Override Engine</span>
+                <span class="card-desc">Dynamic environmental hazard mitigation logic.</span>
+            </a>
+            <a href="21-AI-Behavior-Governance.md" class="card">
+                <span class="card-num">MODULE 21</span>
+                <span class="card-title">AI Governance</span>
+                <span class="card-desc">Behavioral constraints and agency limitation systems.</span>
+            </a>
+            <a href="22-Public-Anonymous-Access.md" class="card">
+                <span class="card-num">MODULE 22</span>
+                <span class="card-title">Public/Anonymous Access</span>
+                <span class="card-desc">Emergency terminal protocols for unknown survivors.</span>
+            </a>
+            <a href="23-Rescuer-Interface-System.md" class="card">
+                <span class="card-num">MODULE 23</span>
+                <span class="card-title">Rescuer Interface</span>
+                <span class="card-desc">Data transmission and beacon protocols for recovery teams.</span>
+            </a>
+            <a href="24-Trust-Boundaries.md" class="card">
+                <span class="card-num">MODULE 24</span>
+                <span class="card-title">Trust Boundaries</span>
+                <span class="card-desc">Multi-agent security zones and permission levels.</span>
+            </a>
+            <a href="25-User-Interaction-Flow.md" class="card">
+                <span class="card-num">MODULE 25</span>
+                <span class="card-title">Interaction UX Flow</span>
+                <span class="card-desc">Terminal UI/UX logic and conversational state machines.</span>
+            </a>
+            <a href="26-Resource-Management-Protocol.md" class="card">
+                <span class="card-num">MODULE 26</span>
+                <span class="card-title">Resource Protocols</span>
+                <span class="card-desc">Energy and consumable conservation during crises.</span>
+            </a>
+            <a href="27-Jarvis-Interaction-Protocol.md" class="card">
+                <span class="card-num">MODULE 27</span>
+                <span class="card-title">Voice AI Protocol</span>
+                <span class="card-desc">Natural language bridging between user and system kernel.</span>
+            </a>
+        </div>
+
+        <footer>
+            &copy; 2026 AUREXIS Development Group. All Scenarios Integrated.
+        </footer>
+    </div>
+</body>
+
+</html>

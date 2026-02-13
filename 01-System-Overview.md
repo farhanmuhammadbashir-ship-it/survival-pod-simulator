@@ -2,11 +2,11 @@
 
 ## Introduction
 
-The **Multi-Environment Survival Pod (MESP)** is an autonomous intelligent habitat designed to support human survival in extreme and hostile environments. Unlike traditional emergency capsules, the MESP functions as a **temporary survival habitat** with advanced AI-assisted decision-making, human-centered design, and cyber-resilient control systems.
+The **Multi-Environment Survival Pod (AUREXIS)** is an autonomous intelligent habitat designed to support human survival in extreme and hostile environments. Unlike traditional emergency capsules, the AUREXIS functions as a **temporary survival habitat** with advanced AI-assisted decision-making, human-centered design, and cyber-resilient control systems.
 
 ## Core Concept
 
-The MESP is NOT a passive container. It is an **active, intelligent, adaptive survival system** that:
+The AUREXIS is NOT a passive container. It is an **active, intelligent, adaptive survival system** that:
 
 - Monitors environmental conditions continuously
 - Predicts threats before they become critical
@@ -19,7 +19,7 @@ The MESP is NOT a passive container. It is an **active, intelligent, adaptive su
 
 ### Autonomous Intelligent Habitat
 
-The MESP operates with three levels of intelligence:
+The AUREXIS operates with three levels of intelligence:
 
 1. **AI Decision Layer** - Makes real-time adaptive decisions based on sensor data, user health, and environmental predictions
 2. **Digital Logic Safety Layer** - Implements hard-coded safety rules that override AI when necessary
@@ -27,7 +27,7 @@ The MESP operates with three levels of intelligence:
 
 ### Temporary Survival Habitat
 
-The MESP is optimized for:
+The AUREXIS is optimized for:
 - **Duration**: 7 days to 6 months depending on occupancy
 - **Capacity**: 1-8 users (optimal: 4 users)
 - **Environments**: Space, underwater, flood, extreme temperature, toxic atmosphere
@@ -131,7 +131,7 @@ Security is foundational, not supplemental:
 
 ## Success Criteria
 
-The MESP is successful if:
+The AUREXIS is successful if:
 
 1. **Users survive** - All physical needs met for duration
 2. **Users remain healthy** - Physical and mental wellbeing maintained
