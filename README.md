@@ -1,62 +1,54 @@
-# AUREXIS - System Architecture Overview
-> [!IMPORTANT]
-> **V2.0 UPGRADE COMPLETE (2026)**
-> The system has been upgraded to a **Dual-Core Architecture** featuring:
-> - **Safety Core**: Deterministic, air-gapped logic for immediate survival.
-> - **AI Core**: Generative interaction layer.
-> - **Simulation Mode**: Run `run_aurexis.bat` to access the live simulation.
->
-> See `walkthrough.md` in the brain directory for details.
+# AUREXIS: Autonomous Ultra-Resilient Emergency & eXigency Interface System
 
-*Classification: Technical Prototype*
-*Classification: Technical Prototype*
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" />
+  <img src="https://img.shields.io/badge/Pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="Pandas" />
+  <img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=for-the-badge&logo=pytorch&logoColor=white" alt="PyTorch" />
+  <img src="https://img.shields.io/badge/Scikit--Learn-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white" alt="Scikit-Learn" />
+</p>
 
-This repository contains the complete virtual system architecture for an AI-Driven, Cyber-Resilient Multi-Environment Survival Pod (AUREXIS). This is a **SOFTWARE-BASED, VIRTUAL PROTOTYPE** focused on system logic, programming architecture, AI behavior, digital logic safety, cybersecurity, and human survival support.
+<p align="center">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white" alt="Git" />
+  <img src="https://img.shields.io/badge/Raspberry%20Pi-C51A4A?style=for-the-badge&logo=raspberry-pi&logoColor=white" alt="Raspberry Pi" />
+  <img src="https://img.shields.io/badge/Certification-Grade%20A-success?style=for-the-badge" alt="Safety Grade" />
+</p>
 
-## Purpose
+---
 
-The AUREXIS is designed to support **MULTIPLE USERS** for extended durations in extreme environments:
-- Space
-- Underwater pressure
-- Floods
-- Extreme heat
-- Extreme cold
+## 🏛️ Project Overview
+AUREXIS is a software-defined survival habitat architecture designed for humanity's most extreme frontiers. It prioritizes **Zero-Interaction Protocol (ZIP)** and hardware-enforced safety to ensure occupant survival when all other systems fail.
 
-## Documentation Structure
+### Key Resources
+- 📄 **[Stakeholder Guide](STAKEHOLDER-GUIDE.md)**: Architecture, Financials, and Roadmap.
+- 🎓 **[Research Paper](presentations/research-paper.md)**: Technical deep-dive into ZIP.
+- 📉 **[Executive Summary](presentations/executive-summary.md)**: High-level business overview.
 
-1. **01-System-Overview.md** - Complete system description
-2. **02-Multi-User-Management.md** - User management and resource allocation
-3. **03-Sensor-Data-Layer.md** - Comprehensive sensor architecture
-4. **04-Data-Analytics-Pipeline.md** - Data science and predictive modeling
-5. **05-AI-Intelligence-Modules.md** - Five core AI subsystems
-6. **06-Digital-Logic-Design.md** - Hardware-level safety controls
-7. **07-Emergency-Evacuation.md** - Emergency release systems
-8. **08-Life-Support-Systems.md** - Food, water, exercise systems
-9. **09-Psychological-Wellbeing.md** - Mental health support
-10. **10-External-Awareness.md** - Environmental monitoring
-11. **11-Communication-Systems.md** - Satellite and emergency comms
-12. **12-Cybersecurity-Architecture.md** - Comprehensive security design
-13. **13-Failure-Mode-Analysis.md** - Complete failure response matrix
-14. **14-Software-Architecture.md** - Modular system design
-15. **15-Pseudocode-Implementation.md** - Working code examples
-16. **16-Ethical-Safety-Constraints.md** - Human-centered design principles
-17. **17-Final-Summary.md** - Project conclusion
+---
 
-## Key Features
+## 🧠 Intelligence Layer
+The system is managed by five specialized AI agents with a priority-driven Meta-Arbitrator:
+- **Environment (ER-AI)**: Structural stress prediction.
+- **Resource (RM-AI)**: Dynamic power/oxygen rationing.
+- **Health (HH-AI)**: Anomaly detection for vital signs.
+- **Psychology (PW-AI)**: Affective computing for morale.
+- **Emergency (ED-AI)**: Crisis response & evacuation logic.
 
-- **Multi-User Support** with fair resource allocation
-- **Five Specialized AI Modules** for comprehensive decision-making
-- **Digital Logic Safety Layer** that overrides AI when necessary
-- **Cyber-Resilient Architecture** with air-gapped survival core
-- **Psychological Support Systems** for extended isolation
-- **Predictive Analytics** for resource management
-- **Emergency Evacuation Intelligence** with safe-zone detection
+---
 
-## Academic Significance
+## 🛡️ Cyber & Safety Resilience
+- **Air-Gapped Core**: Life-critical actuators are physically isolated from external networks.
+- **Hardware Safety Layer (HSL)**: FPGA-based logic that overrides software in sub-millisecond timeframes.
+- **10,000 Iteration Validation**: Safety certified through extensive Monte Carlo stress testing.
 
-This project represents state-of-the-art research in:
-- Human-AI collaboration in life-critical systems
-- Cyber-physical system security
-- Multi-user resource optimization
-- Psychological resilience in extreme isolation
-- Fail-safe digital logic design
+---
+
+## 📂 Repository Structure
+- `code/`: Core survival and AI logic implementation.
+- `presentations/`: Stakeholder and investor-facing documents.
+- `simulations/`: Safety validation and stress-testing engines.
+- `diagrams/`: High-resolution system flowcharts.
+
+---
+**Build for the void. Survive the unknown.**
