@@ -1,0 +1,8 @@
+{
+    "total_runs": 10000,
+    "survivors": 9765,
+    "fatalities": 235,
+    "prevented_errors": 671,
+    "cascading_failures": 235,
+    "average_resource_gain": 0.4
+}
