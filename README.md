@@ -18,7 +18,7 @@
 ---
 
 ## 🏛️ Project Overview
-AUREXIS is a software-defined survival habitat architecture designed for humanity's most extreme frontiers. It prioritizes **Zero-Interaction Protocol (ZIP)** and hardware-enforced safety to ensure occupant survival when all other systems fail.
+AUREXIS is a software-defined survival habitat architecture designed for humanity's most extreme frontiers. It prioritizes **Zero-Interaction Protocol (ZIP)** and hardware-enforced safety to ensure occupant survival when all other systems fail.                                      
 Project Status: Research prototype — active development. Core architecture and AI modules tested locally. Hardware integration (FPGA Safety Layer, Raspberry Pi deployment) is part of planned future work.
 
 ### Key Resources
