@@ -1,0 +1,11 @@
+.git
+.gitignore
+**/__pycache__
+**/*.pyc
+diagrams/
+presentations/
+simulations/
+*.md
+!code/README.md
+.sixth
+.gitconfig.local

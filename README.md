@@ -86,48 +86,64 @@ aurexis-core/
 
 ---
 
+## 🖥️ Live Web Console (`code/server.py`)
+
+A single FastAPI app wires **every** module into a real-time browser console:
+
+- **Live telemetry** — vitals, environment, threats, resources stream over a WebSocket (`/ws`), updated every second.
+- **Voice interaction** — the browser's **Web Speech API** does real speech-to-text and text-to-speech; the transcript flows through the `IntentReasoner` (25-intent classifier), which routes to the right module.
+- **Manual interaction** — the same pipeline via a text box.
+- **Zero-Interaction Protocol** — arm "occupant unresponsive" and, with no further input, AUREXIS climbs the `SilenceMonitor` escalation ladder, the `AutonomyEngine` assumes control, and it autonomously broadcasts a MAYDAY. (Demo-accelerated 10×.)
+- **Health / Emergency AI** — describe an injury → `InjuryAI` triage + `MedicalAI` treatment plan.
+- **Relax / morale** — `GameEngine` trivia / math / word games with adaptive difficulty.
+- **Rescue** — `DistressAI` + `SatelliteLink` + `BeaconController` (satellite is an honestly-labelled *simulated relay*).
+- **Scenario inject** — fire, hypoxia, radiation, flood, pressure, heat, cold — watch the `WorldModel` react live.
+
+```bash
+cd aurexis-core/code
+pip install -r requirements.txt
+python server.py            # → http://localhost:8000
+```
+
 ## 📋 Honest Implementation Status
 
 | Subsystem | Status | Location |
 |-----------|--------|----------|
-| Core Orchestrator | ✅ Implemented | `code/aurexis_orchestrator.py` |
+| Live web console (REST + WebSocket) | ✅ Implemented | `code/server.py` |
+| Intent Reasoner (25-intent classifier) | ✅ Implemented | `code/voice/intent_reasoner.py` |
 | World Model (10 threat types) | ✅ Implemented | `code/core/world_model.py` |
+| Autonomy Engine + Zero-Interaction Protocol | ✅ Implemented | `code/core/autonomy_engine.py`, `code/voice/silence_monitor.py` |
 | Dynamic Ration Planner | ✅ Implemented | `code/survival/ration_planner.py` |
 | Panic Detection (multi-signal) | ✅ Implemented | `code/voice/panic_detection.py` |
-| Vital Signs Monitoring | ✅ Implemented | `code/health/vitals.py` |
+| Vitals + Injury/Medical AI (triage) | ✅ Implemented | `code/health/` |
+| Games / Companionship | ✅ Implemented | `code/entertainment/` |
 | Air-Gap Security Core | ✅ Implemented | `code/security/air_gap_core.py` |
 | Monte Carlo Simulation Engine | ✅ Implemented | `simulations/run.py` |
-| Speech-to-Text | 🔬 Simulated | Text input; no STT engine wired |
+| Voice I/O | ✅ Real in browser (Web Speech API) | `code/static/app.js` |
+| Docker deployment | ✅ Implemented | `Dockerfile`, `render.yaml` |
+| Satellite / beacon rescue relay | 🔬 Simulated | `code/rescue/` — no real modem; wire an Iridium/Swarm SDK to make physical |
+| Server-side STT engine | 🔬 Simulated | `code/voice/speech_to_text.py` (browser handles real STT) |
 | FPGA Hardware Safety Layer | 📐 Designed-only | `06-Digital-Logic-Design.md` |
-| Raspberry Pi Deployment | 🔮 Future | Planned; not yet implemented |
-| Physics-Informed Neural Networks| 🔮 Future | Architecture decision only |
+| Physics-Informed Neural Networks / RL | 🔮 Future | Architecture decision only |
 
 ---
 
-## ⚡ Running Locally
+## 🚀 Deploy
 
 ```bash
-# Clone
-git clone https://github.com/FarhanRajputFelix/aurexis-core
-cd aurexis-core/code
+# Local Docker
+docker build -t aurexis .
+docker run -p 8000:8000 aurexis          # → http://localhost:8000
 
-# Run interactive demo
-python aurexis_interactive.py
-
-# Run API server
-python rajput_server.py
-# Dashboard: http://localhost:5000
+# Render.com — push to GitHub, then New + → Blueprint (uses render.yaml)
+# Any host that injects $PORT (Cloud Run, Railway, Fly, HF Docker Space) works unchanged.
 ```
 
 ### Reproduce Simulation Results
 ```bash
-# From repo root
 python simulations/run.py --seed 2026 --save
-
-# Expected output:
 # Survival Rate   BASELINE: 15.0%  |  AUREXIS: 55.8%
 # Resource duration: 1.45x longer than static tables
-# Results written to simulations/results.json
 ```
 
 ---

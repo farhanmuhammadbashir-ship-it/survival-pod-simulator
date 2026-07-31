@@ -7,6 +7,13 @@ import os
 import re
 from enum import Enum, auto
 
+# Ensure UTF-8 console so box-drawing / emoji banners don't crash on Windows (cp1252)
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+    sys.stderr.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
 # ==============================================================================
 # CONFIGURATION & CONSTANTS
 # ==============================================================================

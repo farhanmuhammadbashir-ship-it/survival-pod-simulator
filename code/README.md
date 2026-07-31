@@ -40,7 +40,13 @@ AUREXIS is composed of 8 specialized subsystem packages:
 - `pip install -r requirements.txt`
 
 ### Running the System
-To start AUREXIS in interactive mode:
+
+**Web console (recommended)** — live HUD with browser voice, real-time telemetry, and the Zero-Interaction demo:
+```bash
+python server.py            # → http://localhost:8000
+```
+
+**Terminal demo** — text-only interactive orchestrator:
 ```bash
 python aurexis_orchestrator.py
 ```
