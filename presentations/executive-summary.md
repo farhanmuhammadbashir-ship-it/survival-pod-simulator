@@ -1,7 +1,14 @@
-# AUREXIS: AI-Driven Survival & Life Support
+# AUREXIS: Autonomous Survival & Life Support
 ## Executive Summary
 
-**Project Overview:** AUREXIS (Autonomous Ultra-Resilient Emergency & eXigency Interface System) — An autonomous, AI-powered life support and survival habitat for extreme environments.
+**Project Overview:** AUREXIS (Autonomous Ultra-Resilient Emergency & eXigency Interface System) — an autonomous, rule-based life support and survival habitat architecture for extreme environments.
+
+> **Status & scope disclaimer:** This is a **forward-looking business document** for a
+> **research prototype**. The *technical* performance figures below (survival rate, resource
+> duration) are the reproducible output of `simulations/run.py` (seed 2026). The *market,
+> pricing, and roadmap* figures are business projections, not measured results. The current
+> system is a priority-arbitrated **rule-based** multi-agent system; the machine-learning
+> components described as "AI" are designed-for-future-work, not yet implemented.
 
 ---
 
@@ -19,24 +26,27 @@ Current survival systems for extreme environments (space habitats, deep-sea rese
 
 ## 💡 Our Solution
 
-AUREXIS is the world's first **AI-driven, cyber-resilient survival architecture** that:
+AUREXIS is a **rule-based, cyber-resilient survival architecture** that:
 
-✅ **Predicts Failures:** Anticipates life-critical failures 24 hours in advance with 92% accuracy.
-✅ **Optimizes Resources:** Uses Multi-Agent AI to extend survival duration by up to 40%.
-✅ **Hardware-Level Safety:** Employs an FPGA-based Digital Logic layer for <1ms safety overrides.
-✅ **Zero-Trust Security:** Physically air-gaps the survival core while maintaining cryptographically authenticated internal communication.
-✅ **Affective Computing:** Integrated Psychological Wellbeing AI to mitigate the effects of isolation and stress.
+✅ **Acts Without Delay:** Sub-cycle threshold response eliminates the human reaction lag and panic error that drive most baseline deaths *(simulated)*.
+✅ **Optimizes Resources:** Dynamic activity-scaled rationing with 15% water recycling extends isolated survival duration by **45% (1.45x)** *(reproducible in `simulations/run.py`)*.
+✅ **Hardware-Level Safety:** FPGA-based Digital Logic veto layer for <1ms safety overrides *(designed and specified; hardware not yet built)*.
+✅ **Zero-Trust Security:** Physically air-gaps the survival core with cryptographically authenticated internal communication *(design)*.
+✅ **Panic-Aware Response:** Multi-signal panic detection (keywords, volume, speech rate, heart rate) drives a calming protocol *(keyword/threshold logic — not learned affective computing)*.
 
 ---
 
 ## 🏗️ Core Technology
 
-### 1. Multi-Agent AI Architecture
-- **ER-AI (Environment):** PINN-based structural load and threat prediction.
-- **RM-AI (Resource):** RL-optimized rationing and power management.
-- **HH-AI (Health):** Anomaly detection for hypoxia, hypothermia, and infection.
-- **PW-AI (Psychology):** Sentiment and stress analysis for morale maintenance.
-- **ED-AI (Emergency):** Bayesian-driven crisis decision support.
+### 1. Priority-Arbitrated Multi-Agent Architecture (rule-based)
+- **ER-AI (Environment):** Threshold threat detection across 10 threat types (`code/core/world_model.py`).
+- **RM-AI (Resource):** Activity-scaled dynamic rationing + 15% water recycling (`code/survival/ration_planner.py`).
+- **HH-AI (Health):** Vital-sign threshold monitoring — HR, SpO₂ (`code/health/vitals.py`).
+- **PW-AI (Psychology):** Multi-signal panic scoring (`code/voice/panic_detection.py`).
+- **ED-AI (Emergency):** Rule-based distress escalation and evacuation logic (`code/rescue/distress_ai.py`).
+
+*Learned components (PINN structural models, RL rationing, Bayesian decision support) are
+designed extension points — **future work, not implemented**.*
 
 ### 2. Cyber-Resilient Security
 - **Air-Gapped Survival Core:** Life-critical actuators are physically isolated from external networks.
@@ -51,15 +61,16 @@ AUREXIS is the world's first **AI-driven, cyber-resilient survival architecture*
 
 ## 📊 Key Metrics & Performance
 
-| Metric | AUREXIS | Industry Baseline |
+| Metric | AUREXIS | Stress-Degraded Human Baseline |
 |:---|:---|:---|
-| **Survival Rate** | 85.4% | 62.1% |
-| **Resource Efficiency** | +40% duration | Static Control |
-| **Cyber Resilience** | Air-Gapped / Diode | Software-only Firewalls |
-| **Failure Warning** | 24-hr Predictive | Threshold Reactive |
-| **Equity Score** | 0.98 | N/A (Manual) |
+| **Survival Rate** (10K trials) | **55.8%** | 15.0% |
+| **Resource Isolation Duration** | **1.45x** (+45%) | 1.00x (static tables) |
+| **Mean Survival Time** | 7.8 hrs | 4.9 hrs |
+| **Cyber Resilience** | Air-Gapped / Diode *(design)* | Software-only Firewalls |
 
-*Results validated through 10,000 Monte Carlo stress-test iterations.*
+*Technical results are the reproducible output of `simulations/run.py` (seed 2026),
+committed at `simulations/results.json`. Run `python simulations/run.py --seed 2026` to verify.
+The baseline is a modeled panicked/delayed human operator, not a benchmarked competitor product.*
 
 ---
 
@@ -84,10 +95,10 @@ AUREXIS is the world's first **AI-driven, cyber-resilient survival architecture*
 ## 📈 Roadmap & Milestones
 
 ### Completed
-✅ Multi-Agent AI Architecture (Python Implementation)
-✅ 10,000-Iteration Monte Carlo Safety Validation
-✅ Comprehensive 27-Module Technical Documentation
-✅ Cyber-Resilient Air-Gap Design Specification
+✅ Priority-arbitrated rule-based multi-agent architecture (~6,160 lines of Python)
+✅ 10,000-trial reproducible Monte Carlo validation (`simulations/run.py`)
+✅ 27-section technical design documentation
+✅ Cyber-resilient air-gap design specification
 
 ### Future
 - **Q2 2026:** FPGA Hardware Safety Layer (HSL) Logic Implementation

@@ -1,5 +1,11 @@
 # AUREXIS: The Intelligence of Survival
-## Comprehensive Investor Pitch Deck (Series A)
+## Investor Pitch Deck (forward-looking / vision)
+
+> **Disclaimer:** This is a **forward-looking vision deck** for a **research prototype**.
+> Technical survival/resource figures are the reproducible output of `simulations/run.py`
+> (seed 2026). Market size, pricing, roadmap dates, and team figures are **projections**,
+> not commitments or measured facts. "AI agents" are currently **rule-based**; machine-learned
+> models named below are future work.
 
 ---
 
@@ -12,7 +18,7 @@
 
 ### Slide 2: The Core Problem
 **Panic, Delay, and Vulnerability.**
-*   **Cognitive Failure:** In disasters, human decision-making degrades by 70% due to panic and hypoxia.
+*   **Cognitive Failure:** Under panic and hypoxia, human reaction slows and error rates rise sharply — our simulation models this as a 12–45% error rate and multi-cycle reaction lag.
 *   **Reactive Lag:** Traditional life support waits for breach; AUREXIS predicts it.
 *   **Cyber-Physical Risk:** Modern shelters are vulnerable to digital hijacking.
 
@@ -33,13 +39,16 @@
 
 ---
 
-### Slide 5: Multi-Agent AI Architecture
+### Slide 5: Priority-Arbitrated Multi-Agent Architecture (rule-based)
 **Five Specialized Guardians.**
-1.  **ER-AI (Environment):** PINN-based structural health monitoring.
-2.  **RM-AI (Resource):** RL-driven dynamic rationing.
-3.  **HH-AI (Health):** Predictive vital monitoring.
-4.  **PW-AI (Psychology):** Affective computing for morale.
-5.  **ED-AI (Emergency):** High-level crisis decision logic.
+1.  **ER-AI (Environment):** Threshold threat detection across 10 threat types.
+2.  **RM-AI (Resource):** Activity-scaled dynamic rationing + 15% water recycling.
+3.  **HH-AI (Health):** Vital-sign threshold monitoring (HR, SpO₂).
+4.  **PW-AI (Psychology):** Multi-signal panic detection → calming protocol.
+5.  **ED-AI (Emergency):** Rule-based crisis escalation logic.
+
+*(PINN structural models, RL rationing, and learned affective computing are designed
+extension points — future work, not yet implemented.)*
 
 ---
 
@@ -58,11 +67,12 @@
 
 ---
 
-### Slide 8: 10,000 Iteration Validation
-**Proven by Monte Carlo Simulations.**
-*   **Survival Rate:** 85.4% (vs 62% for traditional reactive systems).
-*   **Resource Gain:** +40% longer survival duration through AI-driven rationing.
-*   **Prediction:** 24-hour advance warning for 92% of failure modes.
+### Slide 8: 10,000-Trial Validation (Reproducible)
+**Proven by seeded Monte Carlo simulation — `python simulations/run.py --seed 2026`.**
+*   **Survival Rate:** **55.8%** (AUREXIS) vs **15.0%** (stress-degraded human baseline) → **+40.8 pp**.
+*   **Resource Gain:** **+45% (1.45x)** longer isolated survival via dynamic rationing.
+*   **Honest caveat:** fast compound cascades (fire+hypoxia, flood) kill both systems — the
+    intervention window is shorter than any software response. Reported, not hidden.
 
 ---
 

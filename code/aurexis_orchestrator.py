@@ -36,7 +36,7 @@ Architecture:
   │  ┌────────────┐  ┌─────────────────────────────┐    │
   │  │  RESCUE    │  │         SECURITY             │    │
   │  │ Sat/Beacon │  │ AirGap │ CmdValid │ Tamper  │    │
-  │  │ Distress   │  │        (UNHACKABLE CORE)     │    │
+  │  │ Distress   │  │       (AIR-GAPPED CORE)      │    │
   │  └────────────┘  └─────────────────────────────┘    │
   └──────────────────────────────────────────────────────┘
 

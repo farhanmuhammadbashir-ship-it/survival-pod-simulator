@@ -1,5 +1,9 @@
 # AUREXIS INVESTOR PITCH DECK
-## Slide-by-Slide Outline
+## Slide-by-Slide Outline (forward-looking / vision)
+
+> **Disclaimer:** Forward-looking vision material for a **research prototype**. Survival/resource
+> figures are reproducible from `simulations/run.py` (seed 2026); market, revenue, and roadmap
+> figures are **projections**. "AI agents" are currently **rule-based** (learned models are future work).
 
 ---
 
@@ -29,7 +33,7 @@
 > ❌ **Cyber vulnerable** → Hackable life support = murder  
 > ❌ **Ignores psychology** → Mental breakdowns kill missions
 
-**Bottom stat:** *12 deaths in extreme environments (2020-2025) could have been prevented by predictive AI*
+**Bottom line:** *Most extreme-environment fatalities trace to delayed human reaction and panic-induced error — exactly the failure mode autonomous threshold response is designed to remove.*
 
 ---
 
@@ -57,20 +61,20 @@
 
 > # The World's First AI-Driven, Cyber-Resilient Survival Pod
 >
-> ### 🧠 **5 Specialized AI Agents**
-> Predict failures 24hrs in advance (92% accuracy)
+> ### 🧠 **5 Specialized Rule-Based Agents**
+> Sub-cycle threshold response removes human reaction lag & panic error
 >
 > ### 🛡️ **Air-Gapped Safety Core**
-> Immune to cyber attacks - life support NEVER networked
+> Life-critical actuators isolated from external networks (design)
 >
 > ### ⚡ **Hardware Safety Layer**
-> FPGA-based overrides in <1ms (faster than software)
+> FPGA-based overrides in <1ms — *designed & specified, not yet built*
 >
-> ### 📊 **Predictive Analytics**
-> Optimize resources for +40% longer survival
+> ### 📊 **Dynamic Rationing**
+> Activity-scaled consumption + 15% recycling → **+45% (1.45x)** longer isolated survival
 >
 > ### 🤝 **Multi-User Fairness**
-> Transparent, ethical resource allocation
+> Transparent, ethical resource allocation (design)
 
 ---
 

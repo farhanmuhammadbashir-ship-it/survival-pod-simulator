@@ -72,10 +72,10 @@ This represents a **morally grounded approach** to safety-critical AI, rejecting
 
 | Domain | Innovation | Impact |
 |:---|:---|:---|
-| **AI/ML** | Multi-Agent System with priority arbitration | Fault-tolerant intelligence |
-| **Digital Logic** | Hardware FSM safety layer | Unhackable life support |
-| **Cybersecurity** | Air-gapped survival core + zero-trust | Defense against state-level attacks |
-| **Data Science** | Predictive risk modeling with adaptive thresholds | Proactive failure prevention |
+| **Systems** | Rule-based multi-agent system with priority arbitration | Fault-tolerant, deterministic control |
+| **Digital Logic** | Hardware FSM safety layer *(designed-only)* | Air-gapped, software-independent veto |
+| **Cybersecurity** | Air-gapped survival core + zero-trust *(design)* | Reduced remote-attack surface |
+| **Data Science** | Threshold risk modeling with adaptive rationing | Proactive failure response |
 | **Human Factors** | Integrated psychological support AI | Mental health as survival requirement |
 | **Systems Eng** | Layered defense (AI → Logic → Hardware) | Multiple independent safety barriers |
 

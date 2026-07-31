@@ -1,0 +1,121 @@
+{
+  "seed": 2026,
+  "n_trials": 10000,
+  "baseline": {
+    "survival_rate_pct": 15.0,
+    "deaths_total": 8497,
+    "mean_survival_hours": 4.9,
+    "deaths_by_cause": {
+      "HYPOXIA (slow reaction)": 1422,
+      "RADIATION (human error under stress)": 943,
+      "HYPOTHERMIA (human error under panic)": 885,
+      "FIRE (slow reaction)": 722,
+      "RADIATION": 687,
+      "HYPOXIA (human error under panic)": 546,
+      "PRESSURE (human error under panic)": 502,
+      "FLOOD (human error under panic)": 500,
+      "FLOOD (slow reaction)": 470,
+      "HYPERTHERMIA (human error under panic)": 381,
+      "HYPERTHERMIA (slow reaction)": 373,
+      "RADIATION (human error under panic)": 370,
+      "FIRE (human error under panic)": 265,
+      "PRESSURE (slow reaction)": 152,
+      "HYPOTHERMIA (slow reaction)": 67,
+      "HYPOTHERMIA (human error under stress)": 48,
+      "HYPOXIA (human error under stress)": 32,
+      "STRUCTURAL (human error under panic)": 31,
+      "PRESSURE (human error under stress)": 30,
+      "FLOOD (human error under stress)": 30,
+      "HYPERTHERMIA (human error under stress)": 25,
+      "FIRE (human error under stress)": 13,
+      "STRUCTURAL (human error under stress)": 3
+    }
+  },
+  "aurexis": {
+    "survival_rate_pct": 55.8,
+    "deaths_total": 4422,
+    "mean_survival_hours": 7.8,
+    "resource_duration_multiplier": 1.45,
+    "deaths_by_cause": {
+      "FLOOD (compound cascade)": 1000,
+      "HYPOXIA (compound cascade)": 1000,
+      "FIRE (compound cascade)": 970,
+      "PRESSURE (compound cascade)": 701,
+      "RADIATION (cascading physical failure)": 688,
+      "STRUCTURAL (compound cascade)": 33,
+      "HYPERTHERMIA (compound cascade)": 30
+    }
+  },
+  "per_scenario": [
+    {
+      "scenario": "HYPOXIA_CASCADE",
+      "baseline_survival_pct": 0.0,
+      "aurexis_survival_pct": 100.0,
+      "baseline_mean_hours": 0.0,
+      "aurexis_mean_hours": 1.7
+    },
+    {
+      "scenario": "RADIATION_SPIKE",
+      "baseline_survival_pct": 0.0,
+      "aurexis_survival_pct": 31.2,
+      "baseline_mean_hours": 0.0,
+      "aurexis_mean_hours": 0.5
+    },
+    {
+      "scenario": "FIRE_INTERNAL",
+      "baseline_survival_pct": 0.0,
+      "aurexis_survival_pct": 0.0,
+      "baseline_mean_hours": 0.0,
+      "aurexis_mean_hours": 0.1
+    },
+    {
+      "scenario": "HYPOTHERMIA",
+      "baseline_survival_pct": 0.0,
+      "aurexis_survival_pct": 100.0,
+      "baseline_mean_hours": 0.0,
+      "aurexis_mean_hours": 1.7
+    },
+    {
+      "scenario": "HYPERTHERMIA",
+      "baseline_survival_pct": 22.1,
+      "aurexis_survival_pct": 100.0,
+      "baseline_mean_hours": 0.4,
+      "aurexis_mean_hours": 1.7
+    },
+    {
+      "scenario": "FLOOD_HULL_BREACH",
+      "baseline_survival_pct": 0.0,
+      "aurexis_survival_pct": 0.0,
+      "baseline_mean_hours": 0.0,
+      "aurexis_mean_hours": 0.1
+    },
+    {
+      "scenario": "PRESSURE_OVERLOAD",
+      "baseline_survival_pct": 28.2,
+      "aurexis_survival_pct": 26.6,
+      "baseline_mean_hours": 0.5,
+      "aurexis_mean_hours": 0.5
+    },
+    {
+      "scenario": "COMPOUND_FIRE_HYPOXIA",
+      "baseline_survival_pct": 0.0,
+      "aurexis_survival_pct": 0.0,
+      "baseline_mean_hours": 0.0,
+      "aurexis_mean_hours": 0.1
+    },
+    {
+      "scenario": "COMPOUND_RADIATION_INCAPACITATION",
+      "baseline_survival_pct": 0.0,
+      "aurexis_survival_pct": 100.0,
+      "baseline_mean_hours": 0.1,
+      "aurexis_mean_hours": 1.7
+    },
+    {
+      "scenario": "RESOURCE_DEPLETION_ISOLATION",
+      "baseline_survival_pct": 100.0,
+      "aurexis_survival_pct": 100.0,
+      "baseline_mean_hours": 48.0,
+      "aurexis_mean_hours": 69.6
+    }
+  ]
+}
