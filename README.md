@@ -1,3 +1,14 @@
+---
+title: AUREXIS
+emoji: 🛰️
+colorFrom: blue
+colorTo: indigo
+sdk: docker
+app_port: 8000
+pinned: false
+license: mit
+---
+
 # AUREXIS: Autonomous Ultra-Resilient Emergency & eXigency Interface System
 
 <p align="center">
