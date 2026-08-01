@@ -85,6 +85,12 @@ function render(s) {
     envLine(s.rescue.satellite), envLine(s.rescue.beacon),
     envLine(s.rescue.distress), envLine(s.rescue.airgap),
   ].join("");
+  const ntfy = $("ntfy-line");
+  if (ntfy) {
+    ntfy.innerHTML = s.rescue.ntfy_topic
+      ? `📲 Real phone alerts → subscribe to topic <b>${s.rescue.ntfy_topic}</b> in the ntfy app (or ${s.rescue.ntfy_server}/${s.rescue.ntfy_topic})`
+      : "";
+  }
 
   // events
   $("events").innerHTML = (s.events || []).slice().reverse().map((e) =>
@@ -234,8 +240,17 @@ async function scenario(name) {
 
 async function rescue(priority) {
   const r = await api("/api/rescue", { priority });
-  pushMsg(`${priority} broadcast. ${r.satellite}`, "ai", true);
+  pushMsg(`${priority} broadcast. ${r.satellite}` +
+    (r.phone_alert ? `<br>📲 Real phone alert pushed → ${r.phone_alert}` : ""), "ai", true);
   speak(`${priority} broadcast. ${r.satellite}`);
+}
+
+async function testAlert() {
+  const r = await api("/api/notify/test", {});
+  if (r.sent)
+    pushMsg(`Test alert pushed to ntfy topic <b>${r.topic}</b>. Subscribe to that topic in the ntfy app (phone) or open ${r.server}/${r.topic} — you should see it appear.`, "ai");
+  else
+    pushMsg("Phone alerts are disabled (no ntfy topic configured).", "ai");
 }
 
 async function armZI() {

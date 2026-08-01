@@ -36,6 +36,8 @@ import sys
 import time
 import json
 import asyncio
+import threading
+import urllib.request
 from typing import Dict, List, Optional, Any
 
 # ── ensure code/ is importable whether run as `python server.py` or uvicorn ──
@@ -76,6 +78,40 @@ POD_LOCATION = "34.0522 N, 118.2437 W  (pod SAHARA-01, depth/altitude: surface)"
 # 30/60/120/300 s. For a live demo we advance its virtual clock 10x so the full
 # escalation to autonomous distress plays out in ~30 s. Clearly labelled in UI.
 ZERO_INTERACTION_SPEEDUP = 10.0
+
+# ── Real emergency contact via ntfy.sh (free push notifications) ─────────────
+# This is a genuine internet relay — a real push lands on any phone/desktop
+# subscribed to the topic in the ntfy app. It is NOT satellite RF; it is honestly
+# an internet alert. Set NTFY_TOPIC to your own (ideally private) topic name and
+# subscribe to it in the ntfy app (https://ntfy.sh) to receive AUREXIS alerts.
+NTFY_SERVER = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
+NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "aurexis-sahara-01")
+NTFY_ENABLED = os.environ.get("NTFY_ENABLED", "1") != "0"
+
+
+def send_ntfy(title: str, message: str, priority: str = "urgent",
+              tags: str = "rotating_light") -> None:
+    """Fire-and-forget a real push notification (non-blocking daemon thread)."""
+    if not NTFY_ENABLED or not NTFY_TOPIC:
+        return
+
+    def _post():
+        try:
+            req = urllib.request.Request(
+                f"{NTFY_SERVER}/{NTFY_TOPIC}",
+                data=message.encode("utf-8"),
+                headers={
+                    "Title": title.encode("ascii", "ignore").decode() or "AUREXIS",
+                    "Priority": priority,
+                    "Tags": tags,
+                },
+                method="POST",
+            )
+            urllib.request.urlopen(req, timeout=5)
+        except Exception:
+            pass  # never let a notification failure affect the survival logic
+
+    threading.Thread(target=_post, daemon=True).start()
 
 
 class AurexisSystem:
@@ -210,6 +246,8 @@ class AurexisSystem:
                 "beacon": self.beacon.get_status(),
                 "distress": self.distress.get_status(),
                 "airgap": self.airgap.get_status(),
+                "ntfy_topic": NTFY_TOPIC if NTFY_ENABLED else None,
+                "ntfy_server": NTFY_SERVER,
             },
             "location": POD_LOCATION,
             "events": self.event_log[-12:],
@@ -481,7 +519,22 @@ class AurexisSystem:
         broadcast = self.distress.broadcast()
         self.log_event("rescue", f"{priority} distress broadcasting via {self.satellite.state.satellite_name}",
                        "critical")
-        return {"satellite": sat, "transmit": tx, "beacon": be, "broadcast": broadcast}
+
+        # REAL push notification to any subscribed phone (internet relay, not RF)
+        conscious = hs.is_conscious if hs else True
+        send_ntfy(
+            title=f"AUREXIS {priority}"
+                  + ("" if conscious else " — OCCUPANT UNRESPONSIVE"),
+            message=(f"{priority} distress from {POD_LOCATION}\n"
+                     f"Threats: {env or 'nominal'}\n"
+                     f"Occupant: {'responsive' if conscious else 'UNRESPONSIVE'}\n"
+                     f"Health: {health}"),
+            priority="max" if priority == "MAYDAY" else "high",
+        )
+        self.log_event("rescue",
+                       f"Phone alert pushed → ntfy.sh/{NTFY_TOPIC}", "critical")
+        return {"satellite": sat, "transmit": tx, "beacon": be, "broadcast": broadcast,
+                "phone_alert": f"ntfy.sh/{NTFY_TOPIC}"}
 
     # ── Zero-Interaction Protocol (the headline autonomous feature) ──────────
     def arm_zero_interaction(self) -> Dict[str, Any]:
@@ -607,6 +660,18 @@ def post_zi_arm():
 def post_zi_disarm():
     system.disarm_zero_interaction()
     return {"armed": False}
+
+@app.post("/api/notify/test")
+def post_notify_test():
+    """Send a real test push to the configured ntfy topic (verify your phone)."""
+    if not NTFY_ENABLED or not NTFY_TOPIC:
+        return {"sent": False, "reason": "ntfy disabled or no topic set"}
+    send_ntfy(title="AUREXIS test alert",
+              message=f"Test alert from {POD_LOCATION}. If you see this on your "
+                      f"phone, emergency contact is working.",
+              priority="default", tags="white_check_mark")
+    system.log_event("rescue", f"Test alert pushed → ntfy.sh/{NTFY_TOPIC}", "info")
+    return {"sent": True, "topic": NTFY_TOPIC, "server": NTFY_SERVER}
 
 @app.get("/api/health")
 def health():

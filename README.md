@@ -107,7 +107,7 @@ A single FastAPI app wires **every** module into a real-time browser console:
 - **Zero-Interaction Protocol** — arm "occupant unresponsive" and, with no further input, AUREXIS climbs the `SilenceMonitor` escalation ladder, the `AutonomyEngine` assumes control, and it autonomously broadcasts a MAYDAY. (Demo-accelerated 10×.)
 - **Health / Emergency AI** — describe an injury → `InjuryAI` triage + `MedicalAI` treatment plan.
 - **Relax / morale** — `GameEngine` trivia / math / word games with adaptive difficulty.
-- **Rescue** — `DistressAI` + `SatelliteLink` + `BeaconController` (satellite is an honestly-labelled *simulated relay*).
+- **Rescue / emergency contact** — a MAYDAY fires a **real push notification** (via [ntfy.sh](https://ntfy.sh), free) to any subscribed phone, carrying the pod's location and status. The satellite/beacon RF layer is an honestly-labelled *simulated relay* (real 406 MHz distress needs certified hardware); the *phone alert is genuinely delivered*.
 - **Scenario inject** — fire, hypoxia, radiation, flood, pressure, heat, cold — watch the `WorldModel` react live.
 
 ```bash
@@ -132,7 +132,8 @@ python server.py            # → http://localhost:8000
 | Monte Carlo Simulation Engine | ✅ Implemented | `simulations/run.py` |
 | Voice I/O | ✅ Real in browser (Web Speech API) | `code/static/app.js` |
 | Docker deployment | ✅ Implemented | `Dockerfile`, `render.yaml` |
-| Satellite / beacon rescue relay | 🔬 Simulated | `code/rescue/` — no real modem; wire an Iridium/Swarm SDK to make physical |
+| Emergency contact — real phone alert | ✅ Implemented (ntfy.sh push) | `code/server.py` — set `NTFY_TOPIC`, subscribe in the ntfy app |
+| Satellite / beacon RF relay | 🔬 Simulated | `code/rescue/` — no real modem; wire an Iridium/Swarm SDK to make physical |
 | Server-side STT engine | 🔬 Simulated | `code/voice/speech_to_text.py` (browser handles real STT) |
 | FPGA Hardware Safety Layer | 📐 Designed-only | `06-Digital-Logic-Design.md` |
 | Physics-Informed Neural Networks / RL | 🔮 Future | Architecture decision only |

@@ -126,12 +126,15 @@
 
       <div class="panel">
         <h3>📡 RESCUE / EMERGENCY CONTACT
-          <small class="badge warn">satellite: simulated relay</small>
+          <small class="badge">phone: real push</small>
+          <small class="badge warn">satellite: simulated</small>
         </h3>
         <div class="row">
           <button class="btn" onclick="rescue('MAYDAY')">Broadcast MAYDAY</button>
           <button class="btn ghost" onclick="rescue('URGENT')">Urgent ping</button>
+          <button class="btn ghost" onclick="testAlert()">📲 Test phone alert</button>
         </div>
+        <div id="ntfy-line" class="muted" style="font-size:11px; margin-bottom:6px"></div>
         <ul class="env" id="rescue"></ul>
       </div>
     </section>

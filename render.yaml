@@ -11,3 +11,7 @@ services:
     envVars:
       - key: PORT
         value: 8000
+      # Change this to your OWN private topic, then subscribe to it in the ntfy app
+      # to receive real MAYDAY push notifications on your phone.
+      - key: NTFY_TOPIC
+        value: aurexis-sahara-01

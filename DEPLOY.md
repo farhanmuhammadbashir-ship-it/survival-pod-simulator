@@ -66,10 +66,35 @@ docker run -p 8000:8000 aurexis      # → http://localhost:8000
 
 ---
 
+## Real phone alerts (ntfy.sh) — free, no account
+
+The rescue panel sends a **real push notification** to your phone when a MAYDAY
+fires (manual or autonomous). It uses the free [ntfy.sh](https://ntfy.sh) relay.
+
+**To receive alerts on your phone:**
+1. Install the **ntfy** app (Android / iOS) or open <https://ntfy.sh> in a browser.
+2. **Subscribe** to a topic name of your choice, e.g. `my-aurexis-pod-7431`
+   (pick something unique — topics are public to anyone who knows the name).
+3. Set that same name as the `NTFY_TOPIC` environment variable on your host
+   (already wired in `render.yaml`; for local runs: `NTFY_TOPIC=my-aurexis-pod-7431 python server.py`).
+4. In the HUD, click **📲 Test phone alert** — it should buzz your phone.
+
+Environment variables:
+| Var | Default | Meaning |
+|-----|---------|---------|
+| `NTFY_TOPIC` | `aurexis-sahara-01` | topic to publish alerts to (set your own) |
+| `NTFY_SERVER` | `https://ntfy.sh` | self-host ntfy and point here for privacy |
+| `NTFY_ENABLED` | `1` | set `0` to disable push entirely |
+
+> Honest scope: this is an **internet push**, not satellite RF. It reaches a phone
+> with connectivity. Real off-grid 406 MHz distress needs certified hardware.
+
+---
+
 ## After deploying
 
 Share the URL. The 30-second demo:
 1. 🎤 say *"I can't breathe"* → intent-classified emergency + spoken reply
 2. bottom bar → 🔥 **Fire** → watch MODE flip to AUTONOMOUS live
-3. **"Simulate occupant unresponsive"** → do nothing → autonomous MAYDAY
+3. **"Simulate occupant unresponsive"** → do nothing → autonomous MAYDAY (buzzes your phone)
 4. **"Reset all"**
