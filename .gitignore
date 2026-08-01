@@ -33,3 +33,7 @@ mesp_system.log
 # OS
 .DS_Store
 Thumbs.db
+
+# local tunnel binary (not part of the app)
+cloudflared.exe
+aurexis/
