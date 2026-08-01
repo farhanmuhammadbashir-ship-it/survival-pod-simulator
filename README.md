@@ -3,8 +3,9 @@ title: AUREXIS
 emoji: 🛰️
 colorFrom: blue
 colorTo: indigo
-sdk: docker
-app_port: 8000
+sdk: gradio
+sdk_version: 4.44.1
+app_file: code/app.py
 pinned: false
 license: mit
 ---

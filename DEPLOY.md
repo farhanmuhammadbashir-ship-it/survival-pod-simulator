@@ -17,10 +17,15 @@ You do **not** need a working local Docker — HF and Render build the image for
 
 ## Option A — Hugging Face Space (recommended)
 
+> Hugging Face's **Docker** SDK is now **Paid**. But the **Gradio** SDK is free, and
+> Gradio is built on FastAPI — so `code/app.py` mounts a tiny Gradio page and serves the
+> real AUREXIS FastAPI app (HUD + REST + WebSocket) at the site root. No card needed.
+
 **1. Create the Space** (30 seconds)
 - Go to <https://huggingface.co/new-space>
 - Owner: you · Space name: `aurexis` · License: MIT
-- **SDK: Docker** → **Blank** template
+- **SDK: Gradio** → **Blank** template  ← the free one (NOT Docker)
+- Hardware: leave on **CPU basic · FREE**
 - Visibility: **Public** · Create Space
 
 **2. Push this repo to it** (from `aurexis-core/`)
@@ -30,21 +35,30 @@ git push space main
 ```
 When prompted:
 - Username = your HF username
-- Password = a **HF access token** with *write* scope
-  (create at <https://huggingface.co/settings/tokens>)
+- Password = a **HF access token** with *write* scope (<https://huggingface.co/settings/tokens>)
 
-> Token tip: don't paste the token anywhere public. If you prefer not to be
-> prompted, use `git push https://<user>:<token>@huggingface.co/spaces/<user>/aurexis main`
-> once, then remove it from your shell history.
+> Token tip: never paste the token in public. To avoid the prompt:
+> `git push https://<user>:<token>@huggingface.co/spaces/<user>/aurexis main`
+> then clear it from your shell history.
 
 **3. Watch it build**
-- The Space page shows a build log. When it finishes (~2–4 min), the HUD is live
-  at `https://huggingface.co/spaces/<your-hf-username>/aurexis`.
-- The `README.md` frontmatter (`sdk: docker`, `app_port: 8000`) tells HF how to run it.
+- The Space shows a build log; when it finishes (~2–4 min) the HUD is live at
+  `https://huggingface.co/spaces/<your-hf-username>/aurexis`.
+- The `README.md` frontmatter (`sdk: gradio`, `app_file: code/app.py`) + root
+  `requirements.txt` tell HF how to run it. The live feed uses a polling fallback,
+  so telemetry works even if a host proxies WebSockets.
+
+**Optional — real AI answers (free, no card):** get a Gemini key at
+<https://aistudio.google.com/apikey>, then in the Space **Settings → Variables and
+secrets** add secret `GEMINI_API_KEY`. General questions ("tell me a joke",
+"explain radiation") then get real answers; without it they get an honest "I don't
+know that" reply. Weather always works (live, no key).
 
 **Notes**
 - Free Spaces sleep after inactivity and wake on the next visit (~20 s cold start).
-- Voice input needs Chrome/Edge (Web Speech API) — works fine over the HF https URL.
+- Voice input needs Chrome/Edge (Web Speech API) — works over the HF https URL.
+- If the build errors on the Gradio SDK, tell me the log line — this wrapper pattern
+  sometimes needs a one-line tweak per HF version.
 
 ---
 

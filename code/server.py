@@ -33,6 +33,7 @@ Run:  python server.py         (or: uvicorn server:app --host 0.0.0.0 --port 800
 
 import os
 import sys
+import re
 import time
 import json
 import asyncio
@@ -72,7 +73,10 @@ from security.air_gap_core import AirGapCore
 
 USER_ID = "U001"
 USER_NAME = "Commander"
-POD_LOCATION = "34.0522 N, 118.2437 W  (pod SAHARA-01, depth/altitude: surface)"
+POD_LAT = float(os.environ.get("POD_LAT", "34.0522"))
+POD_LON = float(os.environ.get("POD_LON", "-118.2437"))
+POD_NAME = os.environ.get("POD_NAME", "AUREXIS-01")
+POD_LOCATION = f"{POD_LAT} N, {abs(POD_LON)} {'E' if POD_LON >= 0 else 'W'}  (pod {POD_NAME})"
 
 # Zero-Interaction demo acceleration: real SilenceMonitor thresholds are
 # 30/60/120/300 s. For a live demo we advance its virtual clock 10x so the full
@@ -85,8 +89,60 @@ ZERO_INTERACTION_SPEEDUP = 10.0
 # an internet alert. Set NTFY_TOPIC to your own (ideally private) topic name and
 # subscribe to it in the ntfy app (https://ntfy.sh) to receive AUREXIS alerts.
 NTFY_SERVER = os.environ.get("NTFY_SERVER", "https://ntfy.sh").rstrip("/")
-NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "aurexis-sahara-01")
+NTFY_TOPIC = os.environ.get("NTFY_TOPIC", "aurexis-alerts")
 NTFY_ENABLED = os.environ.get("NTFY_ENABLED", "1") != "0"
+
+# ── Optional real LLM brain (Google Gemini free tier) ────────────────────────
+# When GEMINI_API_KEY is set, general/unknown questions get real AI answers.
+# Get a free key (no card) at https://aistudio.google.com/apikey
+GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.environ.get("GEMINI_MODEL", "gemini-1.5-flash-latest")
+GEMINI_ENABLED = bool(GEMINI_API_KEY)
+
+
+def query_gemini(user_text: str, situation: str = "") -> Optional[str]:
+    """Ask Gemini for a general answer. Returns None if disabled or on error."""
+    if not GEMINI_ENABLED:
+        return None
+    try:
+        url = (f"https://generativelanguage.googleapis.com/v1beta/models/"
+               f"{GEMINI_MODEL}:generateContent?key={GEMINI_API_KEY}")
+        prompt = (
+            "You are AUREXIS, the calm AI aboard an autonomous survival pod. "
+            "Answer the occupant concisely and helpfully (2-4 sentences). "
+            + (f"Current pod situation: {situation}. " if situation else "")
+            + f"\n\nOccupant said: {user_text}"
+        )
+        body = json.dumps({"contents": [{"parts": [{"text": prompt}]}]}).encode()
+        req = urllib.request.Request(
+            url, data=body, headers={"Content-Type": "application/json"}, method="POST")
+        resp = urllib.request.urlopen(req, timeout=15).read().decode()
+        data = json.loads(resp)
+        return data["candidates"][0]["content"]["parts"][0]["text"].strip()
+    except Exception:
+        return None
+
+
+def query_weather() -> Optional[str]:
+    """Real live weather for the pod's coordinates via Open-Meteo (free, no key)."""
+    try:
+        url = (f"https://api.open-meteo.com/v1/forecast?latitude={POD_LAT}&longitude={POD_LON}"
+               "&current=temperature_2m,precipitation,wind_speed_10m"
+               "&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min"
+               "&timezone=auto&forecast_days=1")
+        data = json.loads(urllib.request.urlopen(url, timeout=10).read().decode())
+        cur = data.get("current", {})
+        daily = data.get("daily", {})
+        rain = (daily.get("precipitation_probability_max") or [None])[0]
+        tmax = (daily.get("temperature_2m_max") or [None])[0]
+        tmin = (daily.get("temperature_2m_min") or [None])[0]
+        ctemp = cur.get("temperature_2m")
+        wind = cur.get("wind_speed_10m")
+        return (f"Live conditions outside the pod ({POD_LAT}, {POD_LON}): "
+                f"currently {ctemp}°C, wind {wind} km/h. "
+                f"Today {tmin}–{tmax}°C, chance of rain {rain}%.")
+    except Exception:
+        return None
 
 
 def send_ntfy(title: str, message: str, priority: str = "urgent",
@@ -250,6 +306,7 @@ class AurexisSystem:
                 "ntfy_server": NTFY_SERVER,
             },
             "location": POD_LOCATION,
+            "ai_brain": "gemini" if GEMINI_ENABLED else "rule-based",
             "events": self.event_log[-12:],
         }
 
@@ -292,6 +349,16 @@ class AurexisSystem:
         I = SystemIntent
         intent = ir.intent
         actions: List[str] = []
+        low = raw_text.lower()
+
+        # Weather questions FIRST — otherwise substring matches ("eat" inside
+        # "weather") misroute them. Real live data; never overrides an emergency.
+        if not ir.is_emergency and re.search(
+                r"\b(weather|forecast|rain|raining|sunny|cloudy|storm|wind|"
+                r"climate|how hot|how cold|temperature outside|humidity)\b", low):
+            w = query_weather()
+            if w:
+                return w, ["WEATHER:open-meteo"]
 
         # ---- ENVIRONMENTAL EMERGENCIES ----
         if intent in (I.OXYGEN_EMERGENCY, I.FIRE_EMERGENCY, I.RADIATION_EMERGENCY,
@@ -385,8 +452,19 @@ class AurexisSystem:
             self.disarm_zero_interaction()
             return "Overrides released. Human control restored.", ["RELEASE_OVERRIDE"]
 
-        # ---- FALLBACK ----
-        return self.convo.respond_emotional("default"), ["CONVERSATION"]
+        # ---- FALLBACK: real LLM → honest answer (weather handled above) ----
+        if GEMINI_ENABLED:
+            snap = self.assess()
+            situation = (f"mode {snap.system_mode}, danger {snap.overall_danger_score}"
+                         + (", " + self.world.get_threat_summary().replace("\n", "; ")
+                            if snap.active_threats else ", no active threats"))
+            ans = query_gemini(raw_text, situation)
+            if ans:
+                return ans, ["LLM:gemini"]
+        # No LLM key and not a survival topic — be honest, don't fake it
+        return ("I'm a survival-focused assistant: I handle emergencies, health, resources, "
+                "rescue, weather, and can play games or chat. I don't have general knowledge "
+                "unless a Gemini AI key is connected (set GEMINI_API_KEY). What do you need?"), ["FALLBACK"]
 
     # ── feature helpers (also exposed as their own endpoints) ────────────────
     def set_vitals(self, **kwargs) -> Dict[str, Any]:

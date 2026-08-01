@@ -1,0 +1,4 @@
+# Root requirements — used by Hugging Face Gradio Space (reads repo-root file).
+# The real app deps live in code/requirements.txt; gradio satisfies HF's free SDK.
+-r code/requirements.txt
+gradio>=4.44.0

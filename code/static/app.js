@@ -16,15 +16,20 @@ let ttsOn = true;
 let lastMode = "NORMAL";
 
 /* ─────────────────────────── WebSocket live feed ─────────────────────────── */
+let wsLive = false;
 function connectWS() {
   const proto = location.protocol === "https:" ? "wss" : "ws";
   const ws = new WebSocket(`${proto}://${location.host}/ws`);
 
-  ws.onopen = () => setConn(true);
-  ws.onclose = () => { setConn(false); setTimeout(connectWS, 1500); };
+  ws.onopen = () => { wsLive = true; setConn(true); };
+  ws.onclose = () => { wsLive = false; setConn(false); setTimeout(connectWS, 1500); };
   ws.onerror = () => ws.close();
   ws.onmessage = (e) => render(JSON.parse(e.data));
 }
+// Polling fallback — keeps telemetry live on hosts that block/proxy WebSockets.
+setInterval(() => {
+  if (!wsLive) fetch("/api/state").then((r) => r.json()).then(render).catch(() => {});
+}, 2000);
 function setConn(live) {
   $("conn-dot").className = "dot " + (live ? "live" : "dead");
   $("conn-text").textContent = live ? "live" : "reconnecting…";
@@ -37,6 +42,9 @@ function render(s) {
   $("mode-pill").className = "stat mode-" + s.mode;
   $("danger").textContent = s.danger_score.toFixed(2);
   $("autonomy").textContent = s.autonomy.level.replace("_", " ");
+  const brain = $("brain-badge");
+  if (brain && s.ai_brain)
+    brain.textContent = s.ai_brain === "gemini" ? "brain: Gemini AI ✓" : "brain: rule-based";
 
   // vitals
   const v = s.vitals;
