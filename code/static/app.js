@@ -251,6 +251,8 @@ async function disarmZI() {
 }
 
 /* ─────────────────────────────── boot ────────────────────────────────────── */
+// populate immediately via REST so the HUD is never blank, then stream via WS
+fetch("/api/state").then((r) => r.json()).then(render).catch(() => {});
 connectWS();
 // prime speech synthesis voices (some browsers load them async)
 if (window.speechSynthesis) window.speechSynthesis.getVoices();
